@@ -1,0 +1,92 @@
+========================================================
+  BAPBAP MODPACK - v1.0-beta (27/12/2026)
+  PASSO A PASSO PARA INSTALAR
+========================================================
+
+O QUE VEM NESTE PACOTE:
+- MelonLoader 0.7.3 (versao compativel com o BAPBAP atual)
+- Runtime .NET 6.0 portatil (6.0.25) em MelonLoader\Dependencies\dotnet:
+  o MelonLoader usa esse runtime antes do .NET do Windows, entao voce
+  NAO precisa instalar o .NET 6 nem ter internet para baixar nada
+- BAPBAPModpack.dll:
+  - 5 cartas de augment em vez de 3;
+  - 64 genericos ativos + augments ativos do seu personagem
+    (sem repetidos e sem vazamento de augments de outros bonecos);
+  - 33 augments secretos/vaulted por personagem (so o dono pode pegar,
+    ex.: Flaming Dash da Anna, Shiny Teeth do Bishop);
+  - fillers 100% nativos quando o pool acaba;
+  - Combustao da Sofia nerfada: no maximo 2 ultimates por carga, com
+    countdown de 3s entre elas reduzido pela reducao de cooldown (minimo 1s).
+  - numeros de vida em preto acima da barra de HP (barra -> vida -> nome).
+- 34 icones customizados dos augments em UserData\FiveAugments\Icons\
+  (os 33 secretos + a Combustao da Sofia, todos com icone proprio)
+- Todas as configuracoes prontas em UserData\ (FiveAugments.json,
+  BlackHpNumbers.json e Loader.cfg com o console escondido)
+
+NOVIDADES DA v1.0-beta:
+- Corrigido o deslocamento da fileira de cartas quando o painel de
+  augment abre pela primeira vez na rodada (a centralizacao so e
+  aplicada depois que o painel termina de abrir).
+- O instalador guarda as DLLs anteriores de Mods em BAPBAPModpack-Backups\
+  e instala apenas BAPBAPModpack.dll. Os dois JSONs existentes sao preservados.
+- Runtime .NET 6 portatil incluido no pacote (o mesmo que o MelonLoader
+  0.7.3 tentava baixar do GitHub na hora de abrir o jogo). Em PCs sem o
+  .NET 6 instalado, se esse download falhava o MelonLoader nem carregava
+  e o jogo abria sem nenhum mod (3 cartas, sem numeros de vida). Por
+  causa disso o .zip ficou maior (uns 78 MB em vez de 45 MB).
+- Instalador confere cada copia: mostra [OK] em cada etapa e, se algo
+  falhar, avisa com [ERRO] e explica o que fazer (antes ele dizia
+  "concluido" mesmo quando a copia falhava).
+- Scripts .bat ajustados para funcionar de forma confiavel no Windows.
+
+COMO INSTALAR (1 CLIQUE):
+1. Feche o BAPBAP se estiver aberto.
+2. Extraia TODO o conteudo deste .zip para uma pasta qualquer
+   (NAO execute direto de dentro do WinRAR/7-Zip).
+3. De dois cliques em "INSTALAR.bat".
+   - Ele tenta achar a pasta do BAPBAP na Steam sozinho.
+   - Se o jogo estiver em outro lugar, na Steam clique direito em
+     BAPBAP > Gerenciar > Explorar arquivos locais, copie o caminho
+     e cole na janela preta.
+4. Aguarde aparecer "INSTALACAO CONCLUIDA COM SUCESSO" e todas as
+   linhas [OK]. Se aparecer [ERRO], leia a mensagem: normalmente e
+   falta de permissao (rode o INSTALAR.bat como administrador) ou o
+   antivirus bloqueando algum arquivo.
+5. Abra o BAPBAP normalmente pela Steam (nao abra pelo BapHub).
+   - NA PRIMEIRA VEZ pode demorar uns 20 a 40 segundos a mais
+     porque o MelonLoader gera os arquivos internos do jogo.
+
+IMPORTANTE:
+- NAO deixe o BapHub reinstalar o MelonLoader 0.7.2 (o arquivo
+  .bapbap-melonloader.json ja evita isso).
+- Para jogar em lobby privado, TODOS devem estar com este mesmo
+  pacote (principalmente quem for o HOST).
+- Se voce ja tinha outra versao do modpack instalada, pode rodar o
+  INSTALAR.bat por cima. As DLLs antigas ficam no backup dentro da pasta do jogo.
+- Se precisar remover tudo depois, e so rodar "DESINSTALAR.bat".
+
+PROBLEMAS COMUNS:
+- "Windows protegeu o computador" (SmartScreen): clique em
+  "Mais informacoes" > "Executar assim mesmo".
+- Se o antivirus reclamar do version.dll: e um falso positivo comum
+  do MelonLoader (proxy DLL).
+- O jogo abriu sem os mods (3 cartas, descricoes antigas, sem os
+  numeros de vida): faca esta checagem na pasta do BAPBAP:
+  1. O INSTALAR.bat mostrou todas as linhas [OK] e "INSTALACAO
+     CONCLUIDA COM SUCESSO"? Se mostrou [ERRO], rode de novo como
+     administrador e veja se o antivirus avisou algo.
+  2. Existem os arquivos version.dll (na pasta do BAPBAP),
+     Mods\BAPBAPModpack.dll?
+  3. Abra BAPBAP\MelonLoader\Latest.log (Bloco de Notas). Ele precisa
+     ter uma linha recente com "MelonLoader v0.7.3" e outra com
+     "BAPBAPModpack v1.0.0-beta". Se o arquivo nao existir, ou for de
+     antes do INSTALAR.bat, o MelonLoader nao carregou: quase sempre e
+     o antivirus bloqueando o version.dll, ou o jogo aberto por outro
+     launcher (BapHub). Se tiver "Failed to load Hostfxr" ou "Failed to
+     download the .NET Runtime Installer", o pacote antigo nao tinha o
+     runtime .NET 6: use o pacote novo.
+  4. Ainda com problema: envie seu BAPBAP\MelonLoader\Latest.log para
+     quem te passou o pacote.
+- Esta e uma versao BETA: se algo estranho acontecer, guarde o
+  arquivo BAPBAP\MelonLoader\Latest.log e envie para quem te passou
+  o pacote.

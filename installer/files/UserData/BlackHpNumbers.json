@@ -1,0 +1,16 @@
+{
+  "layout": "bar-hp-name",
+  "format": "HpOverMax",
+  "textColor": "#000000",
+  "shieldColor": "#002B80",
+  "outlineColor": "#FFFFFF",
+  "outlineEnabled": true,
+  "outlineThickness": 0.8,
+  "fontSize": 11,
+  "hpOffsetY": -12,
+  "nameLiftY": 15,
+  "shieldStyle": "brackets",
+  "showShield": true,
+  "showForAllBars": true,
+  "hideWhenBarHidden": true
+}

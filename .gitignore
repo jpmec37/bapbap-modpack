@@ -1,0 +1,14 @@
+# builds
+bin/
+obj/
+*.user
+.vs/
+
+# zip de release (vai como asset da Release, nao no commit)
+release/
+
+# sobras locais
+*.log
+*.bak
+Thumbs.db
+desktop.ini

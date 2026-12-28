@@ -1,0 +1,30 @@
+{
+  "onlyGoodAugments": true,
+  "blockIncompatibleCharacters": true,
+  "onlyCharacterAugments": false,
+  "allowHiddenDev": false,
+  "extraAllowedIds": [],
+  "extraBlockedIds": [],
+  "combustionMaxCasts": 2,
+  "combustionCountdownSeconds": 3,
+  "secretAugments": {
+    "globalEnabled": true,
+    "enabledCharacters": {
+      "0":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "1":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "2":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "3":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "4":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "5":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "6":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "7":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "8":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "9":  { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "10": { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "11": { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "12": { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "13": { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] },
+      "14": { "enabled": true, "allowVaulted": true, "extraAllowedIds": [] }
+    }
+  }
+}
