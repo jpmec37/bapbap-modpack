@@ -94,7 +94,7 @@ namespace FiveAugments
                 {
                     (142, "Bigger Explosions", "Explosoes do basico ficam maiores."),
                     (144, "Evacuate", "Movimento empurra inimigos e da Sprint."),
-                    (145, "Lmb Mines", "Basico arremessa 3 minas em arco na direcao da mira, com 25% mais alcance. Cada mina causa 200 de dano; +1s de cooldown."),
+                    (145, "Lmb Mines", "Segure o basico para mirar no chao e solte para arremessar 3 minas em arco ate 6 unidades. Cada mina causa 200 de dano; +1s de cooldown."),
                     (150, "Super Powered Mine", "Ultimate cria uma mina gigante."),
                     (403, "Big Jump", "Tatica causa mais dano, tem mais alcance e tem tempo de cast de 0,30 s."),
                 },

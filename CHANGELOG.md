@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] — 2026-12-28
+
+### Corrigido
+- **Zook:** o alcance do Lmb Mines deixou de acumular entre disparos. Segure o M1 para ver o contorno da área de queda e solte para lançar as três minas em arco a até 6 unidades.
+
 ## [1.0.0] — 2026-12-28
 
 Primeira versão estável. Reúne a DLL unificada, cinco opções de augment, números pretos de HP, ajustes da Kat, intervalo mínimo do Clone Bomb e o atalho F8 para recolher a grade de augments.
