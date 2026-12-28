@@ -204,7 +204,9 @@ namespace FiveAugments
             }
         }
 
-        // Tracks real cooldown per HeavyDigitalBeamAbility instance when Clone Bomb (133) is active.
+        private const float CloneBombMinimumCooldownSeconds = 0.25f;
+        private static readonly long CloneBombMinimumCooldownTicks =
+            (long)Math.Ceiling(CloneBombMinimumCooldownSeconds * System.Diagnostics.Stopwatch.Frequency);
         private static readonly Dictionary<IntPtr, long> _cloneBombNextReadyTicks = new Dictionary<IntPtr, long>();
 
         internal static bool CanShootCloneBomb(HeavyDigitalBeamAbility ability)
@@ -214,25 +216,25 @@ namespace FiveAugments
                 return true;
             }
 
-            try
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            IntPtr pointer = ability.Pointer;
+            if (_cloneBombNextReadyTicks.TryGetValue(pointer, out long readyTicks))
             {
-                if (ability.IsOnCooldown())
+                if (now < readyTicks)
                 {
                     return false;
                 }
 
-                if (_cloneBombNextReadyTicks.TryGetValue(ability.Pointer, out long readyTicks))
-                {
-                    if (DateTime.UtcNow.Ticks < readyTicks)
-                    {
-                        return false;
-                    }
-                }
-            }
-            catch
-            {
+                _cloneBombNextReadyTicks.Remove(pointer);
             }
 
+            if (ability.IsOnCooldown())
+            {
+                return false;
+            }
+
+            // Reserve before the native call so repeated casts in the same tick cannot pass.
+            _cloneBombNextReadyTicks[pointer] = now + CloneBombMinimumCooldownTicks;
             return true;
         }
 
@@ -245,26 +247,27 @@ namespace FiveAugments
 
             try
             {
-                float cd = 0f;
-                if (ability.cooldownSubroutine != null)
+                var cooldown = ability.cooldownSubroutine;
+                float seconds = cooldown != null
+                    ? cooldown.GetAdjustedCooldownDuration()
+                    : ability.GetAbilityCooldownTime();
+
+                if (cooldown != null)
                 {
-                    cd = ability.cooldownSubroutine.GetAdjustedCooldownDuration();
-                    ability.cooldownSubroutine.SetTimeElapsed(0f);
-                    ability.cooldownSubroutine.ResetCooldownOnEnter(true);
+                    cooldown.SetTimeElapsed(0f);
+                    cooldown.ResetCooldownOnEnter(true);
                 }
 
-                if (cd <= 0.1f)
+                if (!float.IsFinite(seconds) || seconds < 0f)
                 {
-                    cd = ability.GetAbilityCooldownTime();
+                    seconds = ability.baseCooldownTime;
                 }
 
-                if (cd <= 0.1f)
+                if (seconds > CloneBombMinimumCooldownSeconds && float.IsFinite(seconds))
                 {
-                    cd = ability.baseCooldownTime > 0.1f ? ability.baseCooldownTime : 4.0f;
+                    long ticks = (long)Math.Ceiling(seconds * (double)System.Diagnostics.Stopwatch.Frequency);
+                    _cloneBombNextReadyTicks[ability.Pointer] = System.Diagnostics.Stopwatch.GetTimestamp() + ticks;
                 }
-
-                _cloneBombNextReadyTicks[ability.Pointer] = DateTime.UtcNow.Ticks + TimeSpan.FromSeconds(cd).Ticks;
-                MelonLogger.Msg($"[FiveAugments.Polish] Teevee CloneBomb (133) cooldown enforced: {cd:F2}s.");
             }
             catch (Exception ex)
             {
@@ -275,6 +278,7 @@ namespace FiveAugments
         private static bool _loggedZookBigJumpBalance;
         private static bool _loggedSashimiMacroBalance;
         private const float JumpAoeCapMult = 1.25f;
+        private const float BigJumpCastTimeMultiplier = 0.85f;
 
         internal static void BalanceZookBigJump(RocketJumpAbility ability)
         {
@@ -287,6 +291,8 @@ namespace FiveAugments
             {
                 float origR = ability.bigJumpHitboxRadius;
                 float origD = ability.bigJumpDistance;
+                float originalCastTime = ability.bigJumpJumpCastTime;
+                ability.bigJumpJumpCastTime = originalCastTime * BigJumpCastTimeMultiplier;
                 float targetR = ability.hitboxRadius * JumpAoeCapMult;
                 float targetD = ability.maxJumpDistance > 0.1f ? ability.maxJumpDistance * JumpAoeCapMult : origD;
 
@@ -305,7 +311,8 @@ namespace FiveAugments
                     MelonLogger.Msg(
                         $"[FiveAugments.Polish] Zook Big Jump (403) balanced to +25%: " +
                         $"baseR={ability.hitboxRadius:F2}, bigR {origR:F2} -> {ability.bigJumpHitboxRadius:F2}, " +
-                        $"baseDist={ability.maxJumpDistance:F2}, bigDist {origD:F2} -> {ability.bigJumpDistance:F2}.");
+                        $"baseDist={ability.maxJumpDistance:F2}, bigDist {origD:F2} -> {ability.bigJumpDistance:F2}, " +
+                        $"castTime {originalCastTime:F2} -> {ability.bigJumpJumpCastTime:F2}s.");
                 }
             }
             catch
@@ -1247,9 +1254,12 @@ namespace FiveAugments
         }
 
         [HarmonyPostfix]
-        private static void Postfix(HeavyDigitalBeamAbility __instance)
+        private static void Postfix(HeavyDigitalBeamAbility __instance, bool __runOriginal)
         {
-            VaultedAugmentPolish.OnCloneBombShot(__instance);
+            if (__runOriginal)
+            {
+                VaultedAugmentPolish.OnCloneBombShot(__instance);
+            }
         }
     }
 

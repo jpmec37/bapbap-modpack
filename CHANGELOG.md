@@ -2,6 +2,17 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.0-beta.1] — 2026-12-28
+
+### Adicionado
+- **HUD:** F8 recolhe ou expande a grade de augments adquiridos durante a partida.
+
+### Alterado
+- **Zook:** Big Jump leva 15% menos tempo para iniciar o salto.
+
+### Corrigido
+- **Teevee:** Raycast com Clone Bomb tem intervalo mínimo de 0,25 s entre ativações. Cooldowns maiores continuam valendo.
+
 ## [1.0-beta-kat] — 2026-12-28
 
 ### Adicionado

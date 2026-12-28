@@ -58,6 +58,10 @@
       <HintPath>$(MelonDir)\Il2CppAssemblies\UnityEngine.UI.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="Unity.TextMeshPro">
       <HintPath>$(MelonDir)\Il2CppAssemblies\Unity.TextMeshPro.dll</HintPath>
       <Private>false</Private>

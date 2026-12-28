@@ -48,6 +48,7 @@ namespace FiveAugments
 
         internal static void Tick()
         {
+            PassiveHudToggle.Tick();
             VaultedAugmentPolish.TickTornadoPull(Time.deltaTime);
             VaultedAugmentPolish.TickKiddoReveal(Time.deltaTime);
             VaultedAugmentPolish.TickBishopBlind(Time.deltaTime);
@@ -104,6 +105,7 @@ namespace FiveAugments
                 typeof(BishopBlindOverlayPatch),
                 typeof(BishopBlindResetPatch),
                 typeof(CloneBombCooldownPatch),
+                typeof(PassiveHudToggle),
                 typeof(ZookBigJumpBalancePatch),
                 typeof(ZookBigJumpIndicatorPatch),
                 typeof(SashimiMacroBalancePatch),

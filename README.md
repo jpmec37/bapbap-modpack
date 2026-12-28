@@ -4,7 +4,7 @@ Modpack para **BAPBAP** (Steam) que deixa a escolha de augments com **5 cartas**
 
 Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
-> **Status: `v1.0-beta-kat`** — primeira versão para teste com amigos. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
+> **Status: `v1.0.0-beta.1`** — primeira versão para teste com amigos. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
 
 ---
 
@@ -22,7 +22,7 @@ Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
 ## Baixar e instalar (jogador)
 
-1. Baixe o [ZIP da beta](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.0-beta-kat/BAPBAP-Modpack-v1.0-beta-kat.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.0-beta-kat).
+1. Baixe o [ZIP da beta](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.0.0-beta.1/BAPBAP-Modpack-v1.0.0-beta.1.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.0.0-beta.1).
 2. Feche o BAPBAP.
 3. Extraia **todo** o conteúdo do zip para uma pasta qualquer (não execute direto de dentro do WinRAR/7-Zip).
 4. Dê dois cliques em **`INSTALAR.bat`**.
@@ -39,6 +39,8 @@ Para remover: rode **`DESINSTALAR.bat`** e responda se quer remover também o Me
 ---
 
 ## O que o FiveAugments faz
+
+- **F8** recolhe ou expande a grade de augments adquiridos durante a partida.
 
 - **Kat:** Attack Speed base +15% dentro do teto nativo. O M1 usa os valores nativos de velocidade e tempo de vida do projétil. Hissing Cats, Polymorph Heal e Twin Kittens receberam ajustes com descrições atualizadas. No Training, selecione **Gato de Resgate** no dropdown da Kat para testar uma ult que causa metade do dano e gera um gato no primeiro acerto.
 - **5 cartas em vez de 3** na tela de augment (o host gera 5 opções; quem não tem o mod vê 3).
@@ -139,10 +141,10 @@ Precisa de:
 dotnet build src\BAPBAPModpack\BAPBAPModpack.csproj -c Release -p:BapbapDir="C:\Program Files (x86)\Steam\steamapps\common\BAPBAP"
 
 # gerar o zip de validação da beta
-powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.0-beta-kat
+powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.0.0-beta.1
 ```
 
-O zip de validação sai em `release\BAPBAP-Modpack-v1.0-beta-kat.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
+O zip de validação sai em `release\BAPBAP-Modpack-v1.0.0-beta.1.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
 
 O script também baixa (e guarda em cache no `%TEMP%`, conferindo o SHA-256) o runtime .NET 6 portátil do repositório [LavaGang/PortableDotnet](https://github.com/LavaGang/PortableDotnet) e o extrai em `files\MelonLoader\Dependencies\dotnet\`. Para usar um zip já baixado, passe `-DotnetPortableZip <caminho>`.
 
