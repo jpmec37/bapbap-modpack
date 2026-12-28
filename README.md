@@ -4,7 +4,7 @@ Modpack para **BAPBAP** (Steam) que deixa a escolha de augments com **5 cartas**
 
 Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
-> **Status: `v1.0.1`** — versão estável. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
+> **Status: `v1.0.2`** — versão estável. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
 
 ---
 
@@ -22,7 +22,7 @@ Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
 ## Baixar e instalar (jogador)
 
-1. Baixe o [ZIP do modpack](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.0.1/BAPBAP-Modpack-v1.0.1.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.0.1).
+1. Baixe o [ZIP do modpack](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.0.2/BAPBAP-Modpack-v1.0.2.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.0.2).
 2. Feche o BAPBAP.
 3. Extraia **todo** o conteúdo do zip para uma pasta qualquer (não execute direto de dentro do WinRAR/7-Zip).
 4. Dê dois cliques em **`INSTALAR.bat`**.
@@ -141,10 +141,10 @@ Precisa de:
 dotnet build src\BAPBAPModpack\BAPBAPModpack.csproj -c Release -p:BapbapDir="C:\Program Files (x86)\Steam\steamapps\common\BAPBAP"
 
 # gerar o zip da versão
-powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.0.1
+powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.0.2
 ```
 
-O zip da versão sai em `release\BAPBAP-Modpack-v1.0.1.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
+O zip da versão sai em `release\BAPBAP-Modpack-v1.0.2.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
 
 O script também baixa (e guarda em cache no `%TEMP%`, conferindo o SHA-256) o runtime .NET 6 portátil do repositório [LavaGang/PortableDotnet](https://github.com/LavaGang/PortableDotnet) e o extrai em `files\MelonLoader\Dependencies\dotnet\`. Para usar um zip já baixado, passe `-DotnetPortableZip <caminho>`.
 

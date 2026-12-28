@@ -2,6 +2,11 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.2] — 2026-12-28
+
+### Corrigido
+- **Zook (Lmb Mines):** o contorno da área de queda não é mais desenhado por cima do HUD e dos menus. O anel agora fica no chão (espaço do mundo), usando o indicador de piso nativo do jogo, acompanha a mira, fica limitado ao alcance de 6 unidades, aparece só enquanto o M1 está segurado e some ao soltar ou ao sair do modo Training.
+
 ## [1.0.1] — 2026-12-28
 
 ### Corrigido

@@ -3,7 +3,7 @@ using BlackHpNumbers;
 using FiveAugments;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(BAPBAPModpack.BAPBAPModpackMod), "BAPBAPModpack", "1.0.1", "Jpmec37")]
+[assembly: MelonInfo(typeof(BAPBAPModpack.BAPBAPModpackMod), "BAPBAPModpack", "1.0.2", "Jpmec37")]
 [assembly: MelonGame("gg.bapbap", "BAPBAP")]
 
 namespace BAPBAPModpack
@@ -17,8 +17,6 @@ namespace BAPBAPModpack
         }
 
         public override void OnUpdate() => FiveAugmentsMod.Tick();
-
-        public override void OnGUI() => ZookMinesGroundPreview.Draw();
 
         public override void OnDeinitializeMelon() => BlackHpNumbersMod.Deinitialize();
 

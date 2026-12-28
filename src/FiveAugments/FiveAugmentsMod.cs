@@ -49,6 +49,7 @@ namespace FiveAugments
         internal static void Tick()
         {
             PassiveHudToggle.Tick();
+            ZookMinesGroundPreview.Tick();
             VaultedAugmentPolish.TickTornadoPull(Time.deltaTime);
             VaultedAugmentPolish.TickKiddoReveal(Time.deltaTime);
             VaultedAugmentPolish.TickBishopBlind(Time.deltaTime);

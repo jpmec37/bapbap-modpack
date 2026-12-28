@@ -3,6 +3,8 @@ using HarmonyLib;
 using Il2CppBAPBAP.Entities;
 using Il2CppBAPBAP.Local;
 using Il2CppBAPBAP.Player;
+using Il2CppBAPBAP.UI;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using MelonLoader;
 using UnityEngine;
 
@@ -130,14 +132,37 @@ namespace FiveAugments
         }
     }
 
+    /// <summary>
+    /// World-space landing-area preview for the aimed Lmb Mines. The ring lives in the 3D scene
+    /// (it uses the game's own ground indicator for Big Jump, or a LineRenderer as fallback),
+    /// so it sits on the ground and never draws over the HUD or in-game menus like the old IMGUI preview did.
+    /// </summary>
     internal static class ZookMinesGroundPreview
     {
+        private const float AimGraceSeconds = 0.3f;
+        private const float GroundLift = 0.06f;
+        private const int LineSegments = 64;
+        private static readonly Color LandingColor = new Color(1f, 0.83f, 0.32f, 1f);
+
         private static P_CharAugment_Zook_LmbMines _mines;
         private static EntityManager _owner;
         private static Vector3 _point;
         private static float _lastAimTime = float.NegativeInfinity;
         private static bool _aimHeld;
         private static bool _logged;
+        private static bool _warned;
+
+        private static bool _rendererPrepared;
+        private static float _rendererRetryAt;
+        private static GameObject _ringPrefab;
+        private static Vector3 _ringPrefabScale = Vector3.one;
+        private static float _ringBaseRadius = -1f;
+        private static Shader _fallbackShader;
+        private static Material _fallbackMaterial;
+
+        private static GameObject _landingRing;
+        private static bool _landingIsNative;
+        private static float _shownRadius = -1f;
 
         internal static void Activate(P_CharAugment_Zook_LmbMines mines)
         {
@@ -153,10 +178,15 @@ namespace FiveAugments
             if ((primary != null && primary.Pointer == owner.Pointer) ||
                 (player != null && player.Pointer == local.Pointer))
             {
+                bool changed = _mines == null || _mines.Pointer != mines.Pointer;
                 _mines = mines;
                 _owner = owner;
-                _lastAimTime = float.NegativeInfinity;
-                MelonLogger.Msg("[FiveAugments.Zook] Local Lmb Mines preview activated.");
+                if (changed)
+                {
+                    _lastAimTime = float.NegativeInfinity;
+                    _aimHeld = false;
+                    MelonLogger.Msg("[FiveAugments.Zook] Local Lmb Mines preview activated.");
+                }
             }
         }
 
@@ -167,6 +197,8 @@ namespace FiveAugments
                 _mines = null;
                 _owner = null;
                 _lastAimTime = float.NegativeInfinity;
+                _aimHeld = false;
+                DestroyLandingRing();
             }
         }
 
@@ -180,70 +212,344 @@ namespace FiveAugments
             }
         }
 
-        internal static void Draw()
+        internal static void Tick()
         {
-            if (!_aimHeld || Event.current?.type != EventType.Repaint || _mines == null || _owner == null ||
-                Time.unscaledTime - _lastAimTime > 0.75f)
-            {
-                return;
-            }
-
-            Camera camera = Camera.main;
-            if (camera == null)
-            {
-                return;
-            }
-
-            Vector3 origin = _owner.transform.position;
-            Vector3 delta = _point - origin;
-            delta.y = 0f;
-            float range = ZookLmbMinesCastPatch.MaxRange;
-            Vector3 target = origin + Vector3.ClampMagnitude(delta, range);
-            float radius = Mathf.Max(0.5f, _mines.config?.mineLandingAreaRadius ?? 0.5f);
-            Color previousColor = GUI.color;
-            Matrix4x4 previousMatrix = GUI.matrix;
             try
             {
-                DrawRing(camera, target, radius, previousMatrix);
-            }
-            finally
-            {
-                GUI.matrix = previousMatrix;
-                GUI.color = previousColor;
-            }
+                if (_mines == null || _owner == null)
+                {
+                    DestroyLandingRing();
+                    return;
+                }
 
-            if (!_logged)
+                if (!_aimHeld || Time.unscaledTime - _lastAimTime > AimGraceSeconds)
+                {
+                    HideLandingRing();
+                    return;
+                }
+
+                Vector3 origin = _owner.transform.position;
+                Vector3 delta = _point - origin;
+                delta.y = 0f;
+                if (!float.IsFinite(delta.x) || !float.IsFinite(delta.z))
+                {
+                    HideLandingRing();
+                    return;
+                }
+
+                float range = ZookLmbMinesCastPatch.MaxRange;
+                Vector3 landing = origin + Vector3.ClampMagnitude(delta, range);
+                float groundY = float.IsFinite(_point.y) ? _point.y : origin.y;
+                landing.y = groundY + GroundLift;
+                float radius = Mathf.Max(0.5f, _mines.config?.mineLandingAreaRadius ?? 0.5f);
+
+                if (!EnsureLandingRing())
+                {
+                    HideLandingRing();
+                    return;
+                }
+
+                GameObject ring = _landingRing;
+                if (!ring.activeSelf)
+                {
+                    ring.SetActive(true);
+                }
+
+                if (_landingIsNative)
+                {
+                    Transform t = ring.transform;
+                    t.position = landing;
+                    Vector3 forward = _owner.transform.forward;
+                    if (forward.sqrMagnitude > 0.0001f)
+                    {
+                        t.forward = forward;
+                    }
+
+                    if (Mathf.Abs(_shownRadius - radius) > 0.001f)
+                    {
+                        float k = radius / _ringBaseRadius;
+                        t.localScale = _ringPrefabScale * k;
+                        _shownRadius = radius;
+                    }
+
+                    ApplyRingColor(ring, LandingColor);
+                }
+                else
+                {
+                    UpdateLineRing(ring, landing, radius, LandingColor);
+                }
+
+                if (!_logged)
+                {
+                    _logged = true;
+                    MelonLogger.Msg($"[FiveAugments.Zook] Ground preview active ({(_landingIsNative ? "native" : "line")} ring), " +
+                        $"landing radius {radius:F2}, range {range:F2}.");
+                }
+            }
+            catch (Exception ex)
             {
-                _logged = true;
-                MelonLogger.Msg("[FiveAugments.Zook] Ground preview rendered.");
+                if (!_warned)
+                {
+                    _warned = true;
+                    MelonLogger.Warning($"[FiveAugments.Zook] Ground preview failed: {ex.GetType().Name}: {ex.Message}");
+                }
+
+                HideLandingRing();
             }
         }
 
-        private static void DrawRing(Camera camera, Vector3 center, float radius, Matrix4x4 baseMatrix)
+        private static void HideLandingRing()
         {
-            const int segments = 48;
-            Texture2D white = Texture2D.whiteTexture;
-            Vector3 previous = camera.WorldToScreenPoint(center + Vector3.right * radius);
-            for (int i = 1; i <= segments; i++)
+            try
             {
-                float angle = i * (2f * Mathf.PI / segments);
-                Vector3 world = center + new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
-                Vector3 screen = camera.WorldToScreenPoint(world);
-                if (previous.z > 0f && screen.z > 0f)
+                if (_landingRing != null && _landingRing.activeSelf)
                 {
-                    Vector2 start = new Vector2(previous.x, Screen.height - previous.y);
-                    Vector2 end = new Vector2(screen.x, Screen.height - screen.y);
-                    Vector2 delta = end - start;
-                    float length = delta.magnitude;
-                    GUI.matrix = baseMatrix;
-                    GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg, start);
-                    GUI.color = new Color(0.12f, 0.08f, 0.02f, 0.85f);
-                    GUI.DrawTexture(new Rect(start.x - 0.5f, start.y - 2f, length + 1f, 4f), white);
-                    GUI.color = new Color(1f, 0.81f, 0.36f, 0.95f);
-                    GUI.DrawTexture(new Rect(start.x - 0.25f, start.y - 1f, length + 0.5f, 2f), white);
+                    _landingRing.SetActive(false);
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static void DestroyLandingRing()
+        {
+            try
+            {
+                if (_landingRing != null)
+                {
+                    UnityEngine.Object.Destroy(_landingRing);
+                }
+            }
+            catch
+            {
+            }
+
+            _landingRing = null;
+            _landingIsNative = false;
+            _shownRadius = -1f;
+        }
+
+        private static bool EnsureLandingRing()
+        {
+            if (_landingRing != null)
+            {
+                return true;
+            }
+
+            if (!_rendererPrepared)
+            {
+                if (Time.unscaledTime < _rendererRetryAt)
+                {
+                    return false;
                 }
 
-                previous = screen;
+                PrepareRenderers();
+            }
+
+            if (_ringPrefab != null)
+            {
+                GameObject ring = UnityEngine.Object.Instantiate(_ringPrefab);
+                if (ring != null)
+                {
+                    ring.name = "FiveAugments_LmbMinesLandingRing";
+                    IndicatorProgress progress = ring.GetComponentInChildren<IndicatorProgress>(true);
+                    if (progress != null)
+                    {
+                        progress.enabled = false;
+                    }
+
+                    CircleShapeSprite shape = ring.GetComponentInChildren<CircleShapeSprite>(true);
+                    float baseRadius = shape != null ? MeasureRadius(ring) : 0f;
+                    if (baseRadius > 0.01f && float.IsFinite(baseRadius))
+                    {
+                        _ringBaseRadius = baseRadius;
+                        _landingRing = ring;
+                        _landingIsNative = true;
+                        _shownRadius = -1f;
+                        return true;
+                    }
+
+                    UnityEngine.Object.Destroy(ring);
+                    _ringPrefab = null;
+                    _rendererPrepared = false;
+                    _rendererRetryAt = Time.unscaledTime + 5f;
+                }
+            }
+
+            if (_fallbackShader != null)
+            {
+                GameObject line = CreateLineRing();
+                if (line != null)
+                {
+                    _landingRing = line;
+                    _landingIsNative = false;
+                    _shownRadius = -1f;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void PrepareRenderers()
+        {
+            _rendererPrepared = true;
+            _ringPrefab = null;
+            _fallbackShader = null;
+            _fallbackMaterial = null;
+            try
+            {
+                _ringPrefab = FindNativeIndicatorPrefab();
+                if (_ringPrefab != null)
+                {
+                    Vector3 scale = _ringPrefab.transform.localScale;
+                    _ringPrefabScale = (scale.x > 0.0001f && scale.y > 0.0001f && scale.z > 0.0001f) ? scale : Vector3.one;
+                }
+            }
+            catch (Exception ex)
+            {
+                _ringPrefab = null;
+                MelonLogger.Warning($"[FiveAugments.Zook] Native indicator lookup failed: {ex.GetType().Name}: {ex.Message}");
+            }
+
+            if (_ringPrefab == null)
+            {
+                try
+                {
+                    _fallbackShader = Shader.Find("Sprites/Default");
+                    if (_fallbackShader != null)
+                    {
+                        _fallbackMaterial = new Material(_fallbackShader);
+                    }
+                }
+                catch
+                {
+                    _fallbackShader = null;
+                    _fallbackMaterial = null;
+                }
+            }
+
+            if (_ringPrefab == null && _fallbackShader == null)
+            {
+                _rendererPrepared = false;
+                _rendererRetryAt = Time.unscaledTime + 5f;
+                MelonLogger.Warning("[FiveAugments.Zook] No world-space renderer available for the Lmb Mines preview.");
+            }
+        }
+
+        private static GameObject FindNativeIndicatorPrefab()
+        {
+            Il2CppArrayBase<RocketJumpAbility> abilities = Resources.FindObjectsOfTypeAll<RocketJumpAbility>();
+            if (abilities == null)
+            {
+                return null;
+            }
+
+            for (int i = 0; i < abilities.Length; i++)
+            {
+                RocketJumpAbility ability = abilities[i];
+                if (ability == null)
+                {
+                    continue;
+                }
+
+                GameObject prefab = ability.visibleIndicatorPrefab;
+                if (prefab != null)
+                {
+                    return prefab;
+                }
+            }
+
+            return null;
+        }
+
+        private static float MeasureRadius(GameObject ring)
+        {
+            float radius = 0f;
+            Renderer[] renderers = ring.GetComponentsInChildren<Renderer>(true);
+            if (renderers == null)
+            {
+                return 0f;
+            }
+
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Renderer renderer = renderers[i];
+                if (renderer == null || !renderer.enabled || renderer is ParticleSystemRenderer || renderer is TrailRenderer)
+                {
+                    continue;
+                }
+
+                Vector3 extents = renderer.bounds.extents;
+                float candidate = Mathf.Max(extents.x, extents.z);
+                if (candidate > radius)
+                {
+                    radius = candidate;
+                }
+            }
+
+            return radius;
+        }
+
+        private static void ApplyRingColor(GameObject ring, Color color)
+        {
+            CircleShapeSprite shape = ring.GetComponentInChildren<CircleShapeSprite>(true);
+            if (shape != null)
+            {
+                shape.SetColor(color);
+                return;
+            }
+
+            SpriteRenderer sprite = ring.GetComponentInChildren<SpriteRenderer>(true);
+            if (sprite != null)
+            {
+                sprite.color = color;
+            }
+        }
+
+        private static GameObject CreateLineRing()
+        {
+            if (_fallbackMaterial == null)
+            {
+                return null;
+            }
+
+            GameObject go = new GameObject("FiveAugments_LmbMinesLandingRing");
+            LineRenderer line = go.AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.loop = true;
+            line.alignment = LineAlignment.TransformZ;
+            line.textureMode = LineTextureMode.Stretch;
+            line.numCornerVertices = 2;
+            line.numCapVertices = 2;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            line.sharedMaterial = _fallbackMaterial;
+            line.positionCount = LineSegments;
+            return go;
+        }
+
+        private static void UpdateLineRing(GameObject ring, Vector3 center, float radius, Color color)
+        {
+            LineRenderer line = ring.GetComponent<LineRenderer>();
+            if (line == null)
+            {
+                return;
+            }
+
+            float width = Mathf.Clamp(radius * 0.08f, 0.08f, 0.35f);
+            line.startWidth = width;
+            line.endWidth = width;
+            line.startColor = color;
+            line.endColor = color;
+            for (int i = 0; i < LineSegments; i++)
+            {
+                float angle = i * (2f * Mathf.PI / LineSegments);
+                line.SetPosition(i, new Vector3(
+                    center.x + Mathf.Cos(angle) * radius,
+                    center.y,
+                    center.z + Mathf.Sin(angle) * radius));
             }
         }
     }
