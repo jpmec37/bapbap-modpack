@@ -28,6 +28,7 @@ namespace FiveAugments
         internal static int ActiveTrainingCharId = -1;
         internal static int[] LastTrainingCharAugmentIds = Array.Empty<int>();
         private static readonly HashSet<int> TrainingActiveSecrets = new HashSet<int>();
+        private static IntPtr _trainingUiPointer;
         private static int _trainingSecretsCharId = -1;
         private static long _lastAddTicks;
         private static int _lastAddId = -1;
@@ -37,14 +38,21 @@ namespace FiveAugments
             return _trainingSecretsCharId == charId && TrainingActiveSecrets.Contains(augmentId);
         }
 
-        internal static void MarkTrainingSecretAdded(int charId, int augmentId)
+        internal static void SyncTrainingSecretScope(UITraining ui, int charId)
         {
-            if (_trainingSecretsCharId != charId)
+            if (_trainingUiPointer == ui.Pointer && _trainingSecretsCharId == charId)
             {
-                TrainingActiveSecrets.Clear();
-                _trainingSecretsCharId = charId;
+                return;
             }
 
+            _trainingUiPointer = ui.Pointer;
+            _trainingSecretsCharId = charId;
+            TrainingActiveSecrets.Clear();
+            _lastAddId = -1;
+        }
+
+        internal static void MarkTrainingSecretAdded(int augmentId)
+        {
             TrainingActiveSecrets.Add(augmentId);
         }
 
@@ -444,6 +452,7 @@ namespace FiveAugments
                 }
 
                 ArenaSettingsGrouping.ActiveTrainingCharId = charId;
+                ArenaSettingsGrouping.SyncTrainingSecretScope(__instance, charId);
                 augmentIds = ArenaSettingsGrouping.AppendOwnSecrets(charId, augmentIds, "training");
 
                 if (augmentIds != null)
@@ -500,6 +509,7 @@ namespace FiveAugments
                 }
 
                 int charId = local.charId;
+                ArenaSettingsGrouping.SyncTrainingSecretScope(__instance, charId);
                 int idx = __instance.charAugmentsDropdown.value;
                 int[] ids = ArenaSettingsGrouping.LastTrainingCharAugmentIds;
                 if (ids == null || idx < 0 || idx >= ids.Length)
@@ -576,7 +586,7 @@ namespace FiveAugments
                     local.playerAugments.ActivateAugment(augmentId, 0, 0);
                 }
 
-                ArenaSettingsGrouping.MarkTrainingSecretAdded(charId, augmentId);
+                ArenaSettingsGrouping.MarkTrainingSecretAdded(augmentId);
                 if (augmentId == 118 && __instance.trainingGamemode != null)
                 {
                     // If 113 (360 Scythe) was added before 118, deactivate 113's effect immediately.
@@ -633,6 +643,7 @@ namespace FiveAugments
                 }
 
                 int charId = local.charId;
+                ArenaSettingsGrouping.SyncTrainingSecretScope(__instance, charId);
                 int idx = __instance.charAugmentsDropdown.value;
                 int[] ids = ArenaSettingsGrouping.LastTrainingCharAugmentIds;
                 if (ids == null || idx < 0 || idx >= ids.Length)

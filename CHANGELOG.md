@@ -2,6 +2,15 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.0] — 2026-12-28
+
+Primeira versão estável. Reúne a DLL unificada, cinco opções de augment, números pretos de HP, ajustes da Kat, intervalo mínimo do Clone Bomb e o atalho F8 para recolher a grade de augments.
+
+- **Zook:** cast do Big Jump de 0,30 s confirmado no log durante a validação no Training.
+- O instalador preserva os dois JSONs e guarda as DLLs anteriores em um backup.
+- **Training:** a lista de augments secretos equipados é reiniciada ao trocar de sessão ou de personagem, permitindo adicionar Big Jump novamente.
+- **Zook:** Lmb Mines arremessa as três minas em arco na direção da mira, com 25% mais alcance.
+
 ## [1.0.0-beta.3] — 2026-12-28
 
 ### Alterado

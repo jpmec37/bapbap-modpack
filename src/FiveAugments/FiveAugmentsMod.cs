@@ -108,6 +108,8 @@ namespace FiveAugments
                 typeof(PassiveHudToggle),
                 typeof(ZookBigJumpBalancePatch),
                 typeof(ZookBigJumpIndicatorPatch),
+                typeof(ZookLmbMinesCastPatch),
+                typeof(ZookLmbMinesDescriptionPatch),
                 typeof(SashimiMacroBalancePatch),
                 typeof(SashimiMacroIndicatorPatch),
                 typeof(TeeveeReducedLaserDiagPatch),

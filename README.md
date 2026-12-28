@@ -4,7 +4,7 @@ Modpack para **BAPBAP** (Steam) que deixa a escolha de augments com **5 cartas**
 
 Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
-> **Status: `v1.0.0-beta.3`** — pré-release para teste com amigos. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
+> **Status: `v1.0.0`** — versão estável. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
 
 ---
 
@@ -22,7 +22,7 @@ Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
 ## Baixar e instalar (jogador)
 
-1. Baixe o [ZIP da beta](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.0.0-beta.3/BAPBAP-Modpack-v1.0.0-beta.3.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.0.0-beta.3).
+1. Baixe o [ZIP do modpack](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.0.0/BAPBAP-Modpack-v1.0.0.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.0.0).
 2. Feche o BAPBAP.
 3. Extraia **todo** o conteúdo do zip para uma pasta qualquer (não execute direto de dentro do WinRAR/7-Zip).
 4. Dê dois cliques em **`INSTALAR.bat`**.
@@ -140,17 +140,17 @@ Precisa de:
 # compilar (ajuste o caminho do jogo se precisar)
 dotnet build src\BAPBAPModpack\BAPBAPModpack.csproj -c Release -p:BapbapDir="C:\Program Files (x86)\Steam\steamapps\common\BAPBAP"
 
-# gerar o zip de validação da beta
-powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.0.0-beta.3
+# gerar o zip da versão
+powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.0.0
 ```
 
-O zip de validação sai em `release\BAPBAP-Modpack-v1.0.0-beta.3.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
+O zip da versão sai em `release\BAPBAP-Modpack-v1.0.0.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
 
 O script também baixa (e guarda em cache no `%TEMP%`, conferindo o SHA-256) o runtime .NET 6 portátil do repositório [LavaGang/PortableDotnet](https://github.com/LavaGang/PortableDotnet) e o extrai em `files\MelonLoader\Dependencies\dotnet\`. Para usar um zip já baixado, passe `-DotnetPortableZip <caminho>`.
 
 ---
 
-## Limitações conhecidas (beta)
+## Limitações conhecidas
 
 - **Todos os 33 augments secretos + o `123` (Sofia) têm ícone próprio** (34 PNGs em `UserData\FiveAugments\Icons\`, refeitos em 2026-12-28, incluindo os 4 que antes usavam o ícone nativo: `27`, `393`, `394` e `401`).
 - A correção do layout das cartas (v1.0-beta) precisa de validação em partidas reais.
