@@ -2,6 +2,16 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.0-beta.3] — 2026-12-28
+
+### Alterado
+- **Zook:** tempo de cast do Big Jump fixado em 0,30 s.
+
+## [1.0.0-beta.2] — 2026-12-28
+
+### Corrigido
+- **Zook:** Big Jump tem tempo de cast igual a 115% do cast do Evacuate base.
+
 ## [1.0.0-beta.1] — 2026-12-28
 
 ### Adicionado

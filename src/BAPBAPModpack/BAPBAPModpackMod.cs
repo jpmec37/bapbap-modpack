@@ -3,7 +3,7 @@ using BlackHpNumbers;
 using FiveAugments;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(BAPBAPModpack.BAPBAPModpackMod), "BAPBAPModpack", "1.0.0-beta.1", "Jpmec37")]
+[assembly: MelonInfo(typeof(BAPBAPModpack.BAPBAPModpackMod), "BAPBAPModpack", "1.0.0-beta.3", "Jpmec37")]
 [assembly: MelonGame("gg.bapbap", "BAPBAP")]
 
 namespace BAPBAPModpack
