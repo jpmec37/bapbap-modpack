@@ -96,7 +96,7 @@ namespace FiveAugments
                     (144, "Evacuate", "Movimento empurra inimigos e da Sprint."),
                     (145, "Lmb Mines", "Basico planta 3 minas de 200 de dano; +1s de cooldown."),
                     (150, "Super Powered Mine", "Ultimate cria uma mina gigante."),
-                    (403, "Big Jump", "Tatica causa mais dano, tem mais alcance e leva 15% menos tempo para iniciar o salto."),
+                    (403, "Big Jump", "Tatica causa mais dano, tem mais alcance e tem tempo de cast 15% maior que o Evacuate base."),
                 },
             },
 

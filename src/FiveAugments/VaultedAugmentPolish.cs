@@ -278,7 +278,7 @@ namespace FiveAugments
         private static bool _loggedZookBigJumpBalance;
         private static bool _loggedSashimiMacroBalance;
         private const float JumpAoeCapMult = 1.25f;
-        private const float BigJumpCastTimeMultiplier = 0.85f;
+        private const float BigJumpCastTimeMultiplier = 1.15f;
 
         internal static void BalanceZookBigJump(RocketJumpAbility ability)
         {
@@ -292,7 +292,7 @@ namespace FiveAugments
                 float origR = ability.bigJumpHitboxRadius;
                 float origD = ability.bigJumpDistance;
                 float originalCastTime = ability.bigJumpJumpCastTime;
-                ability.bigJumpJumpCastTime = originalCastTime * BigJumpCastTimeMultiplier;
+                ability.bigJumpJumpCastTime = ability.castingTime * BigJumpCastTimeMultiplier;
                 float targetR = ability.hitboxRadius * JumpAoeCapMult;
                 float targetD = ability.maxJumpDistance > 0.1f ? ability.maxJumpDistance * JumpAoeCapMult : origD;
 
@@ -312,7 +312,7 @@ namespace FiveAugments
                         $"[FiveAugments.Polish] Zook Big Jump (403) balanced to +25%: " +
                         $"baseR={ability.hitboxRadius:F2}, bigR {origR:F2} -> {ability.bigJumpHitboxRadius:F2}, " +
                         $"baseDist={ability.maxJumpDistance:F2}, bigDist {origD:F2} -> {ability.bigJumpDistance:F2}, " +
-                        $"castTime {originalCastTime:F2} -> {ability.bigJumpJumpCastTime:F2}s.");
+                        $"baseCastTime={ability.castingTime:F2}, bigCastTime {originalCastTime:F2} -> {ability.bigJumpJumpCastTime:F2}s.");
                 }
             }
             catch
