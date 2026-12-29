@@ -3,7 +3,7 @@ using BlackHpNumbers;
 using FiveAugments;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(BAPBAPModpack.BAPBAPModpackMod), "BAPBAPModpack", "1.0.6", "Jpmec37")]
+[assembly: MelonInfo(typeof(BAPBAPModpack.BAPBAPModpackMod), "BAPBAPModpack", "1.0.7", "Jpmec37")]
 [assembly: MelonGame("gg.bapbap", "BAPBAP")]
 
 namespace BAPBAPModpack
@@ -17,6 +17,8 @@ namespace BAPBAPModpack
         }
 
         public override void OnUpdate() => FiveAugmentsMod.Tick();
+
+        public override void OnLateUpdate() => SkipAugmentButtonPatch.AlignButton();
 
         public override void OnDeinitializeMelon() => BlackHpNumbersMod.Deinitialize();
 
