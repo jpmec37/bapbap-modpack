@@ -320,60 +320,9 @@ namespace FiveAugments
             }
         }
 
-        internal static void SyncZookBigJumpGroundIndicator(RocketJumpAbility ability, ref float radius)
+        internal static bool HasZookBigJump(RocketJumpAbility ability)
         {
-            if (ability == null)
-            {
-                return;
-            }
-
-            try
-            {
-                bool hasBigJump = false;
-                if (ability.entityManager != null && ability.entityManager.playerManager != null)
-                {
-                    var owned = AugmentRules.CollectOwnedIds(ability.entityManager.playerManager);
-                    hasBigJump = owned != null && owned.Contains(403);
-                }
-
-                if (hasBigJump && ability.hitboxRadius > 0.1f)
-                {
-                    radius = ability.hitboxRadius * JumpAoeCapMult;
-                }
-            }
-            catch
-            {
-            }
-        }
-
-        internal static void SyncZookBigJumpIndicatorScale(RocketJumpAbility ability)
-        {
-            if (ability == null || ability.visibleIndicator == null || ability.hitboxRadius <= 0.1f)
-            {
-                return;
-            }
-
-            try
-            {
-                bool hasBigJump = false;
-                if (ability.entityManager != null && ability.entityManager.playerManager != null)
-                {
-                    var owned = AugmentRules.CollectOwnedIds(ability.entityManager.playerManager);
-                    hasBigJump = owned != null && owned.Contains(403);
-                }
-
-                float mult = hasBigJump ? JumpAoeCapMult : 1.0f;
-                Vector3 baseScale = ability.visibleIndicatorPrefab != null
-                    ? ability.visibleIndicatorPrefab.transform.localScale
-                    : Vector3.one;
-                ability.visibleIndicator.transform.localScale = new Vector3(
-                    baseScale.x * mult,
-                    baseScale.y,
-                    baseScale.z * mult);
-            }
-            catch
-            {
-            }
+            return ability != null && ability.charPassives != null && ability.charPassives.IsPassiveActive(403);
         }
 
         internal static void BalanceSashimiMacroModule(JumpDropAbility ability)
@@ -1279,22 +1228,32 @@ namespace FiveAugments
     [HarmonyPatch(typeof(RocketJumpAbility), "UserCode_RpcSpawnVisibleIndicator__Vector3__Single")]
     internal static class ZookBigJumpIndicatorPatch
     {
-        [HarmonyPrefix]
         private static void Prefix(RocketJumpAbility __instance, ref float radius)
         {
-            VaultedAugmentPolish.SyncZookBigJumpGroundIndicator(__instance, ref radius);
-        }
-
-        [HarmonyPostfix]
-        private static void Postfix(RocketJumpAbility __instance)
-        {
-            VaultedAugmentPolish.SyncZookBigJumpIndicatorScale(__instance);
+            if (VaultedAugmentPolish.HasZookBigJump(__instance) && __instance.bigJumpHitboxRadius > 0f)
+            {
+                radius = __instance.bigJumpHitboxRadius;
+            }
         }
     }
 
-    /// <summary>
-    /// Caps Sashimi's Macro Module (107) jump ground AoE indicator at +25% so it matches the balanced AoE.
-    /// </summary>
+    [HarmonyPatch(typeof(MouseIndicatorSubroutine), "OnEnter")]
+    internal static class ZookBigJumpAimIndicatorPatch
+    {
+        private static void Postfix(MouseIndicatorSubroutine __instance)
+        {
+            var jump = __instance.ability?.TryCast<RocketJumpAbility>();
+            if (jump != null)
+            {
+                float radius = jump.bigJumpHitboxRadius;
+                var halfScale = VaultedAugmentPolish.HasZookBigJump(jump) && radius > 0f
+                    ? new Vector2(radius, radius)
+                    : jump.indicatorMouseHalfScale;
+                __instance.AdjustMouseHalfScale(halfScale);
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(JumpDropAbility), "PreAwake")]
     internal static class SashimiMacroBalancePatch
     {

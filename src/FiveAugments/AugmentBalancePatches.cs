@@ -324,25 +324,6 @@ namespace FiveAugments
                     return text.Replace("75%", "80%");
                 case 94:
                     return text;
-                case 123:
-                {
-                    // Sofia Combustion nerf (see SofiaCombustionNerf): only 2 ultimates per charge with a
-                    // countdown between them. Idempotent: strip our own suffix before re-adding the numbers.
-                    const string marker = "<size=90%>Only ";
-                    string body = text;
-                    int cut = body.IndexOf("\n" + marker, StringComparison.Ordinal);
-                    if (cut >= 0)
-                    {
-                        body = body.Substring(0, cut);
-                    }
-
-                    int maxCasts = SofiaCombustionNerf.MaxCasts;
-                    string noun = maxCasts == 1 ? "ultimate" : "ultimates";
-                    float countdown = SofiaCombustionNerf.BaseCountdownSeconds;
-                    return body.TrimEnd() +
-                           $"\n{marker}{maxCasts} {noun} per charge, with a {countdown:0.#}s countdown between them " +
-                           "(reduced by Cooldown Reduction, min 1s).</size>";
-                }
                 case 157:
                     return text.Replace("220", "165").Replace("2.52", "3.52").Replace(">2.5<", ">3.5<");
                 case 158:

@@ -4,7 +4,7 @@ Modpack para **BAPBAP** (Steam) que deixa a escolha de augments com **5 cartas**
 
 Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
-> **Status: `v1.0.7`** — versão estável. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
+> **Status: `v1.1.0`** — versão estável. Veja o [CHANGELOG](CHANGELOG.md) e as limitações conhecidas.
 
 ---
 
@@ -22,7 +22,7 @@ Modificação do mod original de **Sonic0810**, mantida por **Jpmec37**.
 
 ## Baixar e instalar (jogador)
 
-1. Baixe o [ZIP do modpack](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.0.7/BAPBAP-Modpack-v1.0.7.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.0.7).
+1. Baixe o [ZIP do modpack](https://github.com/Jpmec37/bapbap-modpack/releases/download/v1.1.0/BAPBAP-Modpack-v1.1.0.zip) na [página da versão](https://github.com/Jpmec37/bapbap-modpack/releases/tag/v1.1.0).
 2. Feche o BAPBAP.
 3. Extraia **todo** o conteúdo do zip para uma pasta qualquer (não execute direto de dentro do WinRAR/7-Zip).
 4. Dê dois cliques em **`INSTALAR.bat`**.
@@ -51,7 +51,7 @@ Para remover: rode **`DESINSTALAR.bat`** e responda se quer remover também o Me
 - **Nunca oferecidos:** `304` (quebrado, sem nome/descrição) e `359` (Ultimate Recast, removido por balanceamento).
 - **Vaulted sem descrição bloqueados:** `82`, `33`, `65`, `148`, `138`, `50`.
 - **Stacks:** `191`, `23`, `376` e `384` ficam limitados a 1 stack; os estatísticos nativos `375`, `377`, `378`, `379`, `381` e `382` continuam empilhando; fillers menores `307`, `324`, `346` também.
-- **Combustão da Sofia (`123`) nerfada:** no máximo 2 ultimates por carga, com countdown de 3 s entre elas reduzido pela redução de cooldown (mínimo 1 s). Configurável em `FiveAugments.json`.
+- **Combustão da Sofia (`123`)** volta ao comportamento nativo de até três ultimates com carga cheia.
 - **Ícones:** o mod troca o ícone da carta pelo PNG em `UserData\FiveAugments\Icons\<id>.png` (256×256, fundo transparente).
 - **Layout:** espaçamento das 5 cartas calculado automaticamente e fileira centralizada quando o painel termina de abrir.
 
@@ -86,8 +86,6 @@ Para remover: rode **`DESINSTALAR.bat`** e responda se quer remover também o Me
 | `onlyCharacterAugments` | `false` | `false` = genéricos ativos continuam no pool (comportamento atual). |
 | `allowHiddenDev` | `false` | Oculta augments com `ShowUI=false` (hidden/dev). |
 | `extraAllowedIds` / `extraBlockedIds` | `[]` | IDs extras manuais / bloqueados manualmente. |
-| `combustionMaxCasts` | `2` | Máximo de ultimates por carga da Sofia (`123`). |
-| `combustionCountdownSeconds` | `3` | Countdown base entre elas (mínimo 1 s após redução de cooldown). |
 | `secretAugments.globalEnabled` | `true` | Liga/desliga todos os secretos. |
 | `secretAugments.enabledCharacters.<id>` | `enabled: true`, `allowVaulted: true` | Liga/desliga um personagem e seus vaulted. |
 
@@ -143,10 +141,10 @@ Precisa de:
 dotnet build src\BAPBAPModpack\BAPBAPModpack.csproj -c Release -p:BapbapDir="C:\Program Files (x86)\Steam\steamapps\common\BAPBAP"
 
 # gerar o zip da versão
-powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.0.7
+powershell -ExecutionPolicy Bypass -File tools\empacotar.ps1 -Version 1.1.0
 ```
 
-O zip da versão sai em `release\BAPBAP-Modpack-v1.0.7.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
+O zip da versão sai em `release\BAPBAP-Modpack-v1.1.0.zip`. Ao atualizar uma instalação, o `INSTALAR.bat` guarda as DLLs anteriores em `BAPBAPModpack-Backups\` na pasta do jogo e mantém os dois JSONs em `UserData\`.
 
 O script também baixa (e guarda em cache no `%TEMP%`, conferindo o SHA-256) o runtime .NET 6 portátil do repositório [LavaGang/PortableDotnet](https://github.com/LavaGang/PortableDotnet) e o extrai em `files\MelonLoader\Dependencies\dotnet\`. Para usar um zip já baixado, passe `-DotnetPortableZip <caminho>`.
 

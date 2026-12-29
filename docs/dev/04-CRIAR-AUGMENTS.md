@@ -121,7 +121,6 @@ Sem recompilar. Em `BAPBAP\UserData\FiveAugments.json`:
    - se o augment escala por nível/cópias, verifique o dicionário de descrições por nível (os getters nativos só mostram o tier base).
 4. **Comportamento que não é número** (ex.: limitar pull, remover áudio, trocar VFX, limitar bônus a +25%): coloque em `VaultedAugmentPolish.cs` (patches sobre o método do jogo) ou em um módulo novo seguindo o padrão (`Tick...` + patches registrados em `patchTypes`).
 5. **Casos especiais já resolvidos:**
-   - Sofia `123` → `SofiaCombustionNerf.cs` (`combustionMaxCasts`/`combustionCountdownSeconds`).
    - `133` Clone Bomb → `CloneBombAudioFix.cs` + `VaultedAugmentPolish.cs`.
    - `377`/`378` stack → `StatStackPatch.cs`.
    - `359` → sempre bloqueado; não reabrir sem decisão explícita.

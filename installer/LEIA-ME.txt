@@ -15,8 +15,7 @@ O QUE VEM NESTE PACOTE:
   - 33 augments secretos/vaulted por personagem (so o dono pode pegar,
     ex.: Flaming Dash da Anna, Shiny Teeth do Bishop);
   - fillers 100% nativos quando o pool acaba;
-  - Combustao da Sofia nerfada: no maximo 2 ultimates por carga, com
-    countdown de 3s entre elas reduzido pela reducao de cooldown (minimo 1s).
+  - Combustao da Sofia volta a permitir ate tres ultimates com carga cheia.
   - numeros de vida em preto acima da barra de HP (barra -> vida -> nome).
 - 34 icones customizados dos augments em UserData\FiveAugments\Icons\
   (os 33 secretos + a Combustao da Sofia, todos com icone proprio)

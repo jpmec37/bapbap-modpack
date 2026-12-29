@@ -116,7 +116,7 @@ namespace FiveAugments
                 Vaulted = new (int Id, string Name, string Desc)[]
                 {
                     (47, "One Two Dagger", "Terceiro ataque basico atinge todos os alvos."),
-                    (49, "Yuck", "Lingua na parede da +100 de dano no proximo basico e aplica Snare."),
+                    (49, "Yuck", "Lingua na parede da +100 de dano no proximo basico e aplica Snare. Froggy fica vermelho enquanto o bonus estiver pronto."),
                 },
             },
 

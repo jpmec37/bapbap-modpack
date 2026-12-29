@@ -32,12 +32,6 @@ namespace FiveAugments
         /// <summary>Additional IDs that must never be offered.</summary>
         public int[] ExtraBlockedIds { get; set; } = Array.Empty<int>();
 
-        /// <summary>Nerf: how many ultimates Sofia's Combustion (123) allows per charge (default 2).</summary>
-        public int CombustionMaxCasts { get; set; } = 2;
-
-        /// <summary>Nerf: base countdown in seconds between those ultimates (scaled by cooldown reduction, floor 1s; default 3).</summary>
-        public float CombustionCountdownSeconds { get; set; } = 3f;
-
         /// <summary>Secret Augments Module config (Sonic-style per-character unlocks).</summary>
         [JsonPropertyName("secretAugments")]
         public SecretAugmentsConfig SecretAugments { get; set; } = new SecretAugmentsConfig();
@@ -97,8 +91,7 @@ namespace FiveAugments
                     $"[FiveAugments] Config: {ConfigPath} (onlyGoodAugments={cfg.OnlyGoodAugments}, " +
                     $"blockIncompatibleCharacters={cfg.BlockIncompatibleCharacters}, onlyCharacterAugments={cfg.OnlyCharacterAugments}, " +
                     $"allowHiddenDev={cfg.AllowHiddenDev}, " +
-                    $"extraAllowed={cfg.ExtraAllowedIds.Length}, extraBlocked={cfg.ExtraBlockedIds.Length}, " +
-                    $"sofiaCombustionMaxCasts={cfg.CombustionMaxCasts}, sofiaCombustionCountdown={cfg.CombustionCountdownSeconds:0.#}s)");
+                    $"extraAllowed={cfg.ExtraAllowedIds.Length}, extraBlocked={cfg.ExtraBlockedIds.Length})");
             }
             catch (Exception ex)
             {

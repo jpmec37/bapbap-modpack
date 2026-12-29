@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.1.0]
+
+- **Zook:** o míssil base usa o disparo original. A mira no chão do M1 exige o augment Lmb Mines ativo.
+- **Big Jump:** o indicador da queda usa o raio da área de dano do salto.
+- **Froggy:** Yuck usa a coloração vermelha nativa no personagem enquanto o próximo básico fortalecido estiver pronto. A cor volta ao normal ao consumir o bônus.
+- **Sofia:** Combustion volta ao comportamento nativo de até três ultimates com carga cheia, sem o intervalo adicionado pelo mod.
+
 ## [1.0.7]
 
 - Durante a seleção de augments, o botão **Skip** aparece à direita de **Reroll**. Pular consome uma escolha sem conceder um augment nem gastar reroll.

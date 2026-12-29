@@ -16,7 +16,6 @@ O build experimental da Kat acrescenta 10 classes às 49 da beta unificada. O lo
 | [SecretAugmentsModule.cs](../../src/FiveAugments/SecretAugmentsModule.cs) | 352 | Catálogo dos **33 segredos** por personagem, `IsSecretAllowed`, `GetAllowedSecretsForChar`, config `secretAugments`, `LogAudit`. |
 | [ArenaSettingsGrouping.cs](../../src/FiveAugments/ArenaSettingsGrouping.cs) | 610 | Injeta segredos nas grades do Customize (`GetAugmentIdsForChar`, `AddAugmentCustomizationGrid`) e nos dropdowns do Training; `AfterCustomizeGridBuilt` (só log), `ResolveCharIdForGrid`. |
 | [AugmentBalancePatches.cs](../../src/FiveAugments/AugmentBalancePatches.cs) | 788 | Tunes idempotentes em 23 `PassiveSO`s + reescrita das descrições numéricas das cartas (`BalanceConfigGetDescPatch`). |
-| [SofiaCombustionNerf.cs](../../src/FiveAugments/SofiaCombustionNerf.cs) | 363 | Nerf configurável do `123` (Combustion): máx. 2 ultimates por carga, countdown 3 s (mín. 1 s). |
 | [StatStackPatch.cs](../../src/FiveAugments/StatStackPatch.cs) | 88 | Torna `377` (Crit Chance) e `378` (Crit Dmg) empilháveis duplicando o nível em `levelStats.levels`. |
 | [UltimateRecastFix.cs](../../src/FiveAugments/UltimateRecastFix.cs) | 358 | Salvaguarda/diagnóstico do `359` (Ultimate Recast): descrições seguras sem crashar o card loop. Hoje o `359` está sempre bloqueado. |
 | [VaultedAugmentPolish.cs](../../src/FiveAugments/VaultedAugmentPolish.cs) | 1349 | Polimento dos vaulted/secretos: tornado `393`, escala `118`, VFX `23`, log `136`, reveal Kiddo `69`, blind Bishop `396`, limites Zook `403` / Sashimi `107`, Clone Bomb, Scythe Storm sem melee. |
@@ -273,18 +272,16 @@ Catálogo curado (33 IDs em 11 personagens). **Só o dono pode rolar** (`IsSecre
 - Para cada `PassiveSO` cujo `id` está em `BalanceTargetIds`, chama `DispatchTune(id, baseCfg)` → `TuneXX(baseCfg)`. **Cada augment tem seu próprio método pequeno** (o `switch` monolítico antigo derrubava o JIT do CoreCLR 6.0.36). `Tune94` retorna `null` (evita crash).
 - `BalanceConfigGetDescPatch` patcha `Passive.PassiveConfiguration.GetDescription()` **sem argumentos** (corpo real; a sobrecarga `(int)` é stub de vtable e **não** deve ser patchada). Ele reescreve **apenas os tokens numéricos** das descrições tunadas, preservando cores, `<sprite=…>` e o idioma — assim a carta, o catálogo e o tooltip mostram os números novos.
 - Há um dicionário de descrições por nível (`PerLevelDescriptionOverrides`) para augments cujo texto exibido depende de quantas cópias o jogador já tem (os getters nativos só mostram o tier base).
-- Tunes de vaulted/secretos ficam em `VaultedAugmentPolish` (Zook `403`, Sashimi `107`, etc.) e `SofiaCombustionNerf` (`123`).
+- Tunes de vaulted/secretos ficam em `VaultedAugmentPolish` (Zook `403`, Sashimi `107`, etc.).
 
 > Ao adicionar um tune novo: adicione o ID em `BalanceTargetIds`, crie `TuneXX` (pequeno, sem genéricos), adicione o `case` no `DispatchTune` e, se o texto mudar, o `case` na reescrita de descrição (`case 94:`, `case 123:`, …). O catálogo de nomes/descrições fica em [../AUGMENTS.md](../AUGMENTS.md).
 
 ---
 
-## 8. Nerf da Combustão da Sofia (`123`) — `SofiaCombustionNerf.cs`
 
-- **Vanilla:** o ultimate (E) custa 1 carga em vez de 3 e dá 70% do dano; com a Combustão ativa a Sofia solta até 3 ultimates seguidos sem atraso.
-- **Nerf:** no máximo **`combustionMaxCasts` = 2** ultimates por ciclo de carga (uma nova carga pelo cooldown normal do ult reseta o orçamento); countdown entre as duas de **`combustionCountdownSeconds` = 3 s** base, reduzido pelo mesmo fator de redução de cooldown do ult, **nunca abaixo de 1 s**, mostrado no sweep de cooldown da habilidade.
-- **Patches:** `SofiaCombustionWaitForChargesPatch` (Prefix de `CustomWaitForChargesSubroutine.OnTick`) e `SofiaCombustionConsumeChargePatch` (Postfix de `CustomConsumeChargeSubroutine.OnEnter`).
-- Configurável em `FiveAugments.json` (`combustionMaxCasts`, `combustionCountdownSeconds`).
+## 8. Combustão da Sofia (`123`)
+
+- O ultimate (E) custa 1 carga em vez de 3 e dá 70% do dano; com a Combustão ativa a Sofia solta até 3 ultimates seguidos sem atraso.
 
 ---
 
@@ -348,8 +345,6 @@ Criado com defaults no primeiro boot (`MelonEnvironment.UserDataDirectory` = `BA
 | `allowHiddenDev` | `false` | Libera os 29 hidden/dev (exceto dono estrangeiro conhecido). |
 | `extraAllowedIds` | `[]` | Fura regras 10–13 para os IDs listados. |
 | `extraBlockedIds` | `[]` | Bloqueia os IDs listados. |
-| `combustionMaxCasts` | `2` | Nerf Sofia `123`. |
-| `combustionCountdownSeconds` | `3` | Nerf Sofia `123` (mín. 1 s após redução de cooldown). |
 | `secretAugments` | ver §5 | `globalEnabled`, `enabledCharacters.<id>` (`enabled`, `allowVaulted`, `extraAllowedIds`). |
 
 ---
@@ -386,7 +381,6 @@ Criado com defaults no primeiro boot (`MelonEnvironment.UserDataDirectory` = `BA
 | 38–39 | `SashimiMacroBalancePatch`, `SashimiMacroIndicatorPatch` | VaultedAugmentPolish.cs | Macro Module `107` (+25%) |
 | 40 | `TeeveeReducedLaserDiagPatch` | VaultedAugmentPolish.cs | More Lasers `136` (log) |
 | 41–46 | `UltimateRecastEntityGetDescPatch`, `UltimateRecastConfigLevelDescPatch`, `UltimateRecastConfigCustomDescPatch`, `UltimateRecastConfigTotalAddedPatch`, `UltimateRecastConfigMaxLevelPatch`, `UltimateRecastConfigTierStatsPatch` | UltimateRecastFix.cs | `359` (salvaguarda) |
-| 47–48 | `SofiaCombustionWaitForChargesPatch`, `SofiaCombustionConsumeChargePatch` | SofiaCombustionNerf.cs | nerf `123` |
 | 49 | `BalanceConfigGetDescPatch` | AugmentBalancePatches.cs | `PassiveConfiguration.GetDescription()` — descrições tunadas (inclui `58`, `59` e `60` da Kat) |
 | 50 | `KatBaseAttackSpeedPatch` | KatBalance.cs | `CatThrowAbility.PreAwake` — Attack Speed base da Kat 1,00 → 1,15 (teto nativo) |
 | 51 | `KatPrimaryTooltipPatch` | KatBalance.cs | `CatThrowAbility.GetTooltipDescription`/`GetTooltipExpandedDescription` — descrição do M1 |

@@ -5,8 +5,6 @@
   "allowHiddenDev": false,
   "extraAllowedIds": [],
   "extraBlockedIds": [],
-  "combustionMaxCasts": 2,
-  "combustionCountdownSeconds": 3,
   "secretAugments": {
     "globalEnabled": true,
     "enabledCharacters": {

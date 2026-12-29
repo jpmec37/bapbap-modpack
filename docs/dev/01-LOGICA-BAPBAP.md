@@ -236,7 +236,7 @@ O `FiveAugments` patcha esses quatro métodos (via `ArenaSettingsGrouping`) para
 
 O `BlackHpNumbers` cria um `TextMeshProUGUI` próprio (texto + cópias de contorno) por barra, posicionado entre a barra e o nome (ou acima do nome, conforme `layout`) e atualiza em `InitialiseHp`/`UpdateHpShield`/`UpdateName`. Detalhes em [03-BLACKHPNUMBERS.md](03-BLACKHPNUMBERS.md).
 
-`EntityManager` (`Il2CppBAPBAP.Entities`) expõe `playerManager`, `charPassives`, `charAbilities`, `charStatusEffects`, `charHpBar` e afins; `PlayerManager` tem `charId`, `teamId`, `playerId`, `playerAugments`, `LocalInstance`; `CharPassives` tem `IsPassiveActive`, `GetPassiveStacks`, `ActivatePassive`, `TryInitializeAugment`. Esses são os pontos de leitura usados por patches de comportamento (ex.: nerf da Sofia lê cargas/cooldown).
+`EntityManager` (`Il2CppBAPBAP.Entities`) expõe `playerManager`, `charPassives`, `charAbilities`, `charStatusEffects`, `charHpBar` e afins; `PlayerManager` tem `charId`, `teamId`, `playerId`, `playerAugments`, `LocalInstance`; `CharPassives` tem `IsPassiveActive`, `GetPassiveStacks`, `ActivatePassive`, `TryInitializeAugment`. Esses são os pontos de leitura usados por patches de comportamento.
 
 ---
 

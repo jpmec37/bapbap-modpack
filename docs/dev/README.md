@@ -36,7 +36,7 @@ Documentos existentes (fora de `docs/dev/`):
 ### O projeto em 10 linhas
 
 1. Modpack para **BAPBAP** (Unity IL2CPP, Steam) carregado por **MelonLoader 0.7.3** + **Harmony**, com runtime **.NET 6.0.25 portátil** embutido (`.NET 6` do sistema não é necessário).
-2. **FiveAugments** (`src\FiveAugments`, Harmony ID `gg.bapbap.fiveaugments`): 5 cartas na seleção, filtro/sanitização do pool, **33 augments secretos/vaulted por personagem** (só o dono rola), ícones PNG customizados (`UserData\FiveAugments\Icons\<id>.png`), correção de layout das 5 cartas, agrupamento dos segredos no Customize/Training, nerf da Sofia `123`, stacks especiais, tunes de balance + descrições, polimentos de vaulted.
+2. **FiveAugments** (`src\FiveAugments`, Harmony ID `gg.bapbap.fiveaugments`): 5 cartas na seleção, filtro/sanitização do pool, **33 augments secretos/vaulted por personagem** (só o dono rola), ícones PNG customizados (`UserData\FiveAugments\Icons\<id>.png`), correção de layout das 5 cartas, agrupamento dos segredos no Customize/Training, stacks especiais, tunes de balance + descrições, polimentos de vaulted.
 3. **BlackHpNumbers** (`src\BlackHpNumbers`, Harmony ID `gg.bapbap.blackhpnumbers`): números de vida em preto com contorno acima da barra de HP.
 4. **Pacote:** `src\BAPBAPModpack` gera a DLL única e contém a entrada do MelonLoader. `installer\` (`INSTALAR.bat`, `DESINSTALAR.bat`, `LEIA-ME.txt`, `files\Mods\BAPBAPModpack.dll`, `files\UserData\*` com configs + 34 ícones) + `tools\empacotar.ps1` (compila, copia MelonLoader/`version.dll` da instalação local e o .NET 6 portátil, gera `release\BAPBAP-Modpack-v<Versão>.zip`).
 5. **Configs:** `UserData\FiveAugments.json`, `UserData\BlackHpNumbers.json`, `UserData\Loader.cfg` (`hide_console = true`, `harmony_log_level = "Warn"`).
@@ -78,7 +78,6 @@ Detalhes de ambiente (PS 5.1, `get-filehash`, zip com `\`, GDI+ não abre `.webp
 | Liberar vaulted como secreto / desligar personagem | `src\FiveAugments\SecretAugmentsModule.cs`, `UserData\FiveAugments.json` → `secretAugments` |
 | Segredos no Customize/Training | `src\FiveAugments\ArenaSettingsGrouping.cs` |
 | Rebalancear números + descrição | `src\FiveAugments\AugmentBalancePatches.cs` (`BalanceTargetIds`, `TuneXX`, `case` de descrição) |
-| Nerf Sofia `123` | `src\FiveAugments\SofiaCombustionNerf.cs` (+ config) |
 | Stack `377/378` | `src\FiveAugments\StatStackPatch.cs` |
 | Polimento de vaulted (VFX/áudio/limites) | `src\FiveAugments\VaultedAugmentPolish.cs`, `CloneBombAudioFix.cs` |
 | Ajustes da Kat (`58`, `59`, `60`, Attack Speed base) e descrições | `src\FiveAugments\KatBalance.cs` (+ `case` de descrição em `FiveAugmentsMod.cs`) |

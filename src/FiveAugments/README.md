@@ -1,6 +1,6 @@
 # FiveAugments (BAPBAP)
 
-Mod para MelonLoader que faz a tela de augment oferecer **5 opções em vez de 3**, libera os **augments secretos (vaulted) por personagem**, filtra a seleção para só oferecer augments ativos/compatíveis, corrige o layout da fileira e aplica ajustes de balanceamento (nerf da Combustão da Sofia, stacks etc.).
+Mod para MelonLoader que faz a tela de augment oferecer **5 opções em vez de 3**, libera os **augments secretos (vaulted) por personagem**, filtra a seleção para só oferecer augments ativos/compatíveis, corrige o layout da fileira e aplica ajustes de balanceamento (stacks e habilidades específicas).
 
 > Módulo de augments de `BAPBAPModpack.dll`.
 
@@ -14,7 +14,6 @@ Mod para MelonLoader que faz a tela de augment oferecer **5 opções em vez de 3
 | `SecretAugmentsModule.cs` | Catálogo de augments secretos/vaulted **por personagem** (15 personagens; 33 IDs no total). |
 | `ArenaSettingsGrouping.cs` | Agrupa os vaulted liberados direto na grade de cada personagem no `UIArenaSettings` e em `AugmentManager.GetAugmentIdsForChar`. |
 | `LayoutFix.cs` | Espaçamento das 5 cartas + centralização (só aplicada quando o container estabiliza, largura ≥ 1000 px). Diagnóstico opcional com `FIVEAUGMENTS_LAYOUT_AUDIT=1`. |
-| `SofiaCombustionNerf.cs` | Nerf configurável da Combustão da Sofia (`123`). |
 | `StatStackPatch.cs` | Torna Crit Chance (`377`) e Crit Dmg (`378`) empilháveis como os outros estatísticos nativos (aumenta o `MaxLevel` para 2). |
 | `AugmentBalancePatches.cs` | Ajustes de balanceamento em `PassiveSO` vivos + reescrita dos números nas descrições das cartas. |
 | `CloneBombAudioFix.cs` | Corrige áudio/VFX da Clone Bomb (`133`, Teevee), que reutilizava o prefab da Eve. |
@@ -97,11 +96,10 @@ Ideia: desbloquear augments **vaulted (guardados)** do jogo, mas só para o pers
 
 Os 6 vaulted sem descrição (`82` Healing Shot/Kitsu, `33` Rage Wade/Chuck, `65` Heating Up/Kiddo, `148` Multi-Missile/Zook, `138` Scatter Shot/Teevee — quebrava o botão direito — e `50` Broth Wave/Jiro) ficaram de fora.
 
-### Nerf da Combustão da Sofia (`SofiaCombustionNerf.cs`)
 
-- Vanilla: a Combustão (`123`) faz a ultimate custar 1 carga em vez de 3 (70% de dano), permitindo até 3 ultimates seguidas sem intervalo.
-- Nerf: no máximo **2 ultimates por ciclo de carga** (uma nova carga construída pelo cooldown normal da ultimate reinicia o orçamento) e um **countdown de 3 s** entre elas, reduzido pela redução de cooldown do jogo (mesmo fator do cooldown da ultimate), **mínimo 1 s**, mostrado na varredura de cooldown da habilidade.
-- Configurável em `FiveAugments.json`: `combustionMaxCasts` (padrão 2, limitado a 1–10) e `combustionCountdownSeconds` (padrão 3, limitado a 0–60).
+### Combustão da Sofia (`123`)
+
+- A Combustão (`123`) faz a ultimate custar 1 carga em vez de 3 (70% de dano), permitindo até 3 ultimates seguidas sem intervalo.
 
 ### Ícones (`IconOverrideModule.cs`)
 
@@ -121,8 +119,6 @@ O arquivo é criado com os valores padrão na primeira execução (o pacote já 
 | `allowHiddenDev` | `false` | Libera os ocultos/dev (`ShowUI=false`) que estiverem no pool. |
 | `extraAllowedIds` | `[]` | IDs extras manuais: tiram o ID da blocklist padrão e permitem IDs fora do pool ativo (não fura `blockIncompatibleCharacters` nem os sempre bloqueados). |
 | `extraBlockedIds` | `[]` | IDs que nunca devem aparecer. |
-| `combustionMaxCasts` | `2` | Nerf da Sofia: máximo de ultimates por carga. |
-| `combustionCountdownSeconds` | `3` | Nerf da Sofia: countdown base entre as ultimates (segundos). |
 | `secretAugments.globalEnabled` | `true` | Liga/desliga todo o módulo de segredos. |
 | `secretAugments.enabledCharacters.<charId>.enabled` | `true` | Liga/desliga os segredos de um personagem. |
 | `secretAugments.enabledCharacters.<charId>.allowVaulted` | `true` | Inclui os vaulted próprios do personagem. |

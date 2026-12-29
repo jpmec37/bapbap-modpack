@@ -150,7 +150,7 @@ namespace FiveAugments
                 return true;
             }
 
-            if (rocket.P_ZOOK_LMBMINES == null)
+            if (rocket.charPassives == null || !rocket.charPassives.IsPassiveActive(145))
             {
                 cast?.Leave(__0, __1, __2);
                 return true;
