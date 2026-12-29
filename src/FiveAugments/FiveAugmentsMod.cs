@@ -49,7 +49,6 @@ namespace FiveAugments
         internal static void Tick()
         {
             PassiveHudToggle.Tick();
-            ZookMinesGroundPreview.Tick();
             VaultedAugmentPolish.TickTornadoPull(Time.deltaTime);
             VaultedAugmentPolish.TickKiddoReveal(Time.deltaTime);
             VaultedAugmentPolish.TickBishopBlind(Time.deltaTime);
@@ -109,13 +108,12 @@ namespace FiveAugments
                 typeof(PassiveHudToggle),
                 typeof(ZookBigJumpBalancePatch),
                 typeof(ZookBigJumpIndicatorPatch),
-                typeof(ZookLmbMinesCastPatch),
-                typeof(ZookMinesAimInputPatch),
-                typeof(ZookLmbMinesReleasePatch),
-                typeof(ZookLmbMineLandingPatch),
-                typeof(ZookLmbMinesDescriptionPatch),
-                typeof(ZookMinesPreviewActivatePatch),
-                typeof(ZookMinesPreviewDeactivatePatch),
+                typeof(ZookMinesNativeAimPatch),
+                typeof(ZookMinesAimExitPatch),
+                typeof(ZookMinesAimCleanupPatch),
+                typeof(ZookMinesFlightPatch),
+                typeof(ZookMinesLandingPatch),
+                typeof(ZookMinesDescriptionPatch),
                 typeof(SashimiMacroBalancePatch),
                 typeof(SashimiMacroIndicatorPatch),
                 typeof(TeeveeReducedLaserDiagPatch),

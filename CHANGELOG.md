@@ -2,6 +2,18 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.5]
+
+- **Zook:** Lmb Mines usa as rotinas nativas de mira e confirmação do Campo Minado. Segure o M1 para mirar e solte para lançar as três minas até 6 unidades.
+
+## [1.0.4] — 2026-12-28
+
+- **Zook:** Lmb Mines volta ao disparo e alcance originais do jogo.
+
+## [1.0.3] — 2026-12-28
+
+- **Zook (Lmb Mines):** o indicador da ultimate marca o destino ao segurar o M1. Solte para lançar as três minas, ou dê um clique rápido para lançar na direção da mira. Alcance de até 6 unidades.
+
 ## [1.0.2] — 2026-12-28
 
 ### Corrigido
