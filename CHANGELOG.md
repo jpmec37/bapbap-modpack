@@ -2,6 +2,10 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versão no [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.0.6]
+
+- **HUD de augments:** pressione **J** para recolher ou reabrir a grade de augments adquiridos. Com a grade recolhida, o aviso **J · Mostrar augments** aparece no lugar dos ícones e some ao reabrir. Segurar **J** alterna a grade uma única vez.
+
 ## [1.0.5]
 
 - **Zook:** Lmb Mines usa as rotinas nativas de mira e confirmação do Campo Minado. Segure o M1 para mirar e solte para lançar as três minas até 6 unidades.
